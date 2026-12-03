@@ -1,7 +1,7 @@
 ---
 title: Emergency Information
-subtitle: What to do and where to find help when you need it.
 description: Emergency contacts, fire danger levels and preparedness for Thetis Island.
+subtitle: What to do and where to find help when you need it.
 nav_order: 5
 show_in_nav: true
 nav_label: Emergency
@@ -34,4 +34,4 @@ Thetis Island's remoteness means residents should be prepared to be self-suffici
 
 Further resources, including a comprehensive emergency preparedness workbook, can be downloaded from the [Cowichan Valley Regional District website](https://www.cvrd.ca).
 
-The Chemainus Health Centre offers a range of services, including urgent care, long-term care, laboratory services and medical imaging/radiology. [Chemainus Health & Urgent Care Centre]([https://www.islandhealth.ca/our-locations/hospitals-health-centre-locations/chemainus-health-care-centre)
+The Chemainus Health Centre offers a range of services, including urgent care, long-term care, laboratory services and medical imaging/radiology. [Chemainus Health & Urgent Care Centre](https://www.islandhealth.ca/our-locations/hospitals-health-centre-locations/chemainus-health-care-centre)
