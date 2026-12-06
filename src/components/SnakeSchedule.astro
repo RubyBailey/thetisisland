@@ -99,7 +99,7 @@ function ariaLabel(row: Row): string {
     class="w-full max-w-xl mx-auto"
     role="img"
     aria-label={`${title} ferry schedule`}
-    style="font-family: system-ui, -apple-system, sans-serif;"
+    style="font-family: inherit;"
   >
     <title>{title} Ferry Schedule</title>
 
@@ -131,7 +131,7 @@ function ariaLabel(row: Row): string {
 
       // The horizontal line: always draw from the start side to the end side
       // For east: left to right. For west: right to left.
-      const lineFromX = row.dir === "east" ? Math.min(sX, COL_T) : Math.max(sX, COL_C);
+      const lineFromX = sX;
       const lineToX = eX;
 
       // Determine which stops are between lineFromX and lineToX

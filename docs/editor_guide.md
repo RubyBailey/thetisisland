@@ -1,18 +1,19 @@
 # Thetis Island Website — Editor Guide
 
-> **Reading this file:** This guide lives in the project's GitHub repository, where it's rendered as a formatted page. View it at: https://github.com/JohnShillington/thetisisland/blob/main/docs/editor_guide.md — or open the raw `.md` file in any Markdown viewer (macOS Finder Quick Look works; so does any text editor).
+> **Reading this file:** This guide lives in the project's GitHub repository, where it's rendered as a formatted page. View it at: https://github.com/RubyBailey/thetisisland/blob/staging/docs/editor_guide.md — or open the raw `.md` file in any Markdown viewer (macOS Finder Quick Look works; so does any text editor).
 
 A quick-start guide for editing content on thetisisland.net using the CMS admin panel.
 
 ## Logging In
 
-1. Go to **https://thetisisland.john-shillington.workers.dev/admin/** This site: https://thetisisland.pages.dev/admin (Decap CMS) or **/admin-sveltia/** (Sveltia CMS — same content, different interface)
-2. Click **Login with GitHub**
-3. Authorize the app when prompted (first time only)
-4. You'll land on the content dashboard
+1. Open the **Decap CMS** editor at `https://thetisisland.net/admin/` after the production domain is deployed. For staging, use the corresponding Cloudflare Pages preview or staging domain with `/admin/` appended.
+2. Click **Login with GitHub**.
+3. Authorize the GitHub application when prompted (first login only).
+4. The content dashboard will open once authentication succeeds.
 
-You need a GitHub account with access to the JohnShillington/thetisisland repository. If you don't have access, ask John to add you as a collaborator.
-You need a GitHub account with access to the RubyBailey/thetisisland repository. If you don't have access, ask Karl to add you as a collaborator.
+You need a GitHub account with write access to the `RubyBailey/thetisisland` repository. Ask a repository administrator to grant access if required.
+
+**Branch:** The current Decap configuration edits the `staging` branch. Changes become visible on whichever Cloudflare Pages environment deploys that branch. Do not assume CMS edits publish directly to the production website unless the production deployment is configured to use `staging`.
 
 ## The Dashboard
 
@@ -21,9 +22,8 @@ The left sidebar shows these collections:
 | CMS Collection | What it controls | Website page/section |
 |---------------|-----------------|---------------------|
 | **Community & Groups** | Organization, club and volunteer group cards | /community |
-| **Our Services** | TIRRA-managed service descriptions | /services |
-| **Special Pages** | Pages with custom templates — edit only, cannot be created or deleted | Home, Ferry, Emergency, Calendar, Membership, plus nav entries for Services and Community |
-| **Pages** | Standard pages — you can create new ones and delete old ones | /about, /visitors, /communications, /contact, and any new pages you create |
+| **Special Pages** | Pages with custom templates — edit only, cannot be created or deleted | Home, Ferry, Calendar, Membership, plus the nav entry for Community |
+| **Pages** | Standard pages — you can create new ones and delete old ones | /about, /visitors, /services, /emergency, /contact, and any new pages you create |
 | **Home Cards** | The six navigation cards on the home page | / (home page) |
 | **Ferry Schedule** | Ferry departure times for the snake schedule diagram | /ferry |
 
@@ -33,7 +33,7 @@ Click any collection to see its entries. Click an entry to edit it.
 
 The site has two kinds of pages:
 
-**Special Pages** have custom templates with built-in features (the fire danger banner on Emergency, webcam images on Ferry, the calendar embed, the membership form, the home page hero). These cannot be created or deleted — only their text content can be edited. The "Our Services" and "Community & Groups" entries in Special Pages control only their navigation label and position — their page content comes from the Our Services and Community & Groups collections respectively.
+**Special Pages** have custom templates with built-in features (webcam images on Ferry, the calendar embed, the membership form, the home page hero). These cannot be created or deleted — only their text content can be edited. The "Community & Groups" entry in Special Pages controls its navigation label and position; its content comes from the Community & Groups collection. Edit TIRRA Services and Emergency as entries under Pages, including their headings, introductions, content and navigation settings. Emergency retains its automatic fire danger banner; the rating service is managed separately. Upload the current guide under Visitors' Guide; its download link updates automatically.
 
 **Standard Pages** (listed under "Pages") use a simple title + content template. You can freely create new pages, edit them, and delete them. When you create a new page, it automatically gets a URL based on its filename (e.g., a page called "Board Minutes" gets the URL `/board-minutes`).
 
@@ -41,7 +41,7 @@ The site has two kinds of pages:
 
 When creating a new page, **do not use these names** — they're taken by special pages or structural routes and the new page would be inaccessible:
 
-> ferry, emergency, calendar, membership, services, community, admin, admin-sveltia, thank-you, images
+> ferry, emergency, calendar, membership, services, community, admin, thank-you, images
 
 The CMS title hint reminds you of this, but there's no hard block — just avoid those names.
 
@@ -172,15 +172,15 @@ The toolbar's rich text mode handles most of this for you — you can switch bet
 
 ## Saving and Publishing
 
-When you click **Publish** (or **Save**), the CMS creates a commit directly on the `main` branch of the GitHub repository. Cloudflare automatically rebuilds and deploys the site within a couple of minutes.
+When you click **Publish** or **Save**, Decap CMS commits the change to the configured GitHub branch (currently `staging`). Cloudflare Pages may then build a preview or production deployment, depending on its branch settings.
 
-**There is no separate "staging" step.** Your changes go live after the automatic rebuild.
+To confirm where your changes appear, check the Cloudflare Pages production branch and preview branch configuration. If production uses `main`, edits made through the current CMS on `staging` will not automatically become live until changes are merged or the deployment workflow is changed.
 
-If you make a mistake, you can edit the entry again and correct it — the site will rebuild with your fix.
+If you make a mistake, edit the entry again and publish the correction. You can also revert the relevant commit in GitHub if necessary.
 
 ## Tips
 
 - **Preview before publishing:** Use the preview pane on the right side of the editor to see how your content will look.
 - **Don't worry about HTML:** Write in Markdown or use the rich text toolbar. The site handles all styling automatically.
 - **Links:** For external sites, always include the full URL starting with `https://`. For other pages on our site, use the path (e.g., `/contact`).
-- **Questions?** Contact John Shillington (john.shillington@gmail.com) for help with the editor itself, or with anything technical about how the site works.
+- **Questions?** Contact the TIRRA website administrator or a maintainer of the `RubyBailey/thetisisland` GitHub repository.
